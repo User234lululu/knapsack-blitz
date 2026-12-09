@@ -88,7 +88,8 @@ def solve_sparse(items, W):
 
 
 def solve_case(n, W, raw_items):
-    items = [(w, v) for (w, v) in raw_items if w <= W]
+    # A zero-value item can never raise the total, so it is never taken.
+    items = [(w, v) for (w, v) in raw_items if w <= W and v > 0]
     if not items:
         return 0
     total_weight = sum(w for w, _ in items)
